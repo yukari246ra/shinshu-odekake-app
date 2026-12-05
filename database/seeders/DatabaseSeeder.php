@@ -20,5 +20,8 @@ class DatabaseSeeder extends Seeder
             ['email' => 'admin@example.com'],
             ['name' => 'Admin', 'password' => Hash::make('password'), 'role' => 'admin']
         );
+
+        // ローカル開発・動作確認用のサンプルスポット（写真なし）
+        $this->call(SpotSeeder::class);
     }
 }

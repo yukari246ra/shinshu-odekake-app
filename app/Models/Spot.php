@@ -99,7 +99,7 @@ class Spot extends Model
     {
         return $this->image_path
             ? asset('storage/' . $this->image_path)
-            : asset('images/no-image.jpg');
+            : asset('images/no-image.svg');
     }
 
     // 2枚目がなければ null
