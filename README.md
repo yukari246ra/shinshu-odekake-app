@@ -2,20 +2,6 @@
 
 - GitHub：https://github.com/yukari246ra/shinshu-odekake-app
 
-## 画面イメージ
-
-| トップ | 一覧・絞り込み |
-| --- | --- |
-| ![トップページ](docs/images/top.png) | ![スポット一覧](docs/images/list.png) |
-
-| スポット詳細（天気・口コミ） | お気に入り一覧 |
-| --- | --- |
-| ![スポット詳細](docs/images/detail.png) | ![お気に入り一覧](docs/images/favorite.png) |
-
-| 管理者の登録画面 | スマホ表示 |
-| --- | --- |
-| ![管理者の登録画面](docs/images/admin.png) | ![スマホ表示](docs/images/mobile.png) |
-
 ## 概要
 
 - **どういうサイトか**：長野県の日帰りおでかけスポットを探せるWebアプリです。
@@ -36,6 +22,20 @@
 - お気に入りで、行きたい場所を保存できること
 
 長野県は車での移動がほとんどです。そのため公共交通機関は考えず、車で行けて、思い立ったら日帰りで帰ってこられる距離で、その日の気分で行きたい場所を決められるようにしたいという思いで作りました。
+
+## 画面イメージ
+
+| トップ | 一覧・絞り込み |
+| --- | --- |
+| ![トップページ](docs/images/top.png) | ![スポット一覧](docs/images/list.png) |
+
+| スポット詳細（天気・口コミ） | お気に入り一覧 |
+| --- | --- |
+| ![スポット詳細](docs/images/detail.png) | ![お気に入り一覧](docs/images/favorite.png) |
+
+| 管理者の登録画面 | スマホ表示 |
+| --- | --- |
+| ![管理者の登録画面](docs/images/admin.png) | ![スマホ表示](docs/images/mobile.png) |
 
 ## 使用技術
 
