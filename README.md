@@ -1,6 +1,9 @@
 # 信州おでかけアプリ
 
+- 公開URL：https://shinshu-odekake-app.fly.dev/
 - GitHub：https://github.com/yukari246ra/shinshu-odekake-app
+
+※ しばらくアクセスがないと停止するため、最初の表示に時間がかかることがあります。
 
 ## 概要
 
