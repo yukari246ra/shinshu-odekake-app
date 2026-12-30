@@ -8,7 +8,7 @@
         </h2>
 
         @if ($average !== null)
-            <p class="flex items-center gap-2 text-sm text-slate-600">
+            <p class="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
                 <span class="flex" aria-hidden="true">
                     @for ($i = 1; $i <= 5; $i++)
                         <flux:icon
@@ -26,7 +26,7 @@
 
     {{-- 投稿フォーム --}}
     @guest
-        <p class="rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-600 dark:bg-zinc-800">
+        <p class="rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-600 dark:text-slate-300 dark:bg-zinc-800">
             <a href="{{ route('login') }}" class="text-link underline">口コミ投稿にはログインが必要です</a>
         </p>
     @endguest
@@ -43,7 +43,7 @@
 
                 {{-- 星で評価 --}}
                 <div>
-                    <p class="mb-1 text-sm text-slate-600">評価</p>
+                    <p class="mb-1 text-sm text-slate-600 dark:text-slate-300">評価</p>
                     <div class="flex items-center gap-1">
                         @for ($i = 1; $i <= 5; $i++)
                             <button
@@ -67,7 +67,7 @@
 
                 {{-- 本文 --}}
                 <div>
-                    <label for="review-body" class="mb-1 block text-sm text-slate-600">口コミ（500文字まで）</label>
+                    <label for="review-body" class="mb-1 block text-sm text-slate-600 dark:text-slate-300">口コミ（500文字まで）</label>
                     <textarea
                         id="review-body"
                         wire:model="body"
@@ -98,7 +98,7 @@
 
     {{-- 口コミ一覧 --}}
     @if ($reviews->isEmpty())
-        <p class="rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-500 dark:bg-zinc-800">
+        <p class="rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-500 dark:text-slate-400 dark:bg-zinc-800">
             まだ口コミがありません。最初の口コミを書いてみませんか。
         </p>
     @else
@@ -127,10 +127,10 @@
                                 {{ $isMine ? 'あなた' : 'ユーザー' }}
                             </span>
                         </div>
-                        <span class="text-xs text-slate-500">{{ $review->created_at->format('Y/n/j') }}</span>
+                        <span class="text-xs text-slate-500 dark:text-slate-400">{{ $review->created_at->format('Y/n/j') }}</span>
                     </div>
 
-                    <p class="text-sm leading-relaxed text-slate-700">{!! nl2br(e($review->body)) !!}</p>
+                    <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">{!! nl2br(e($review->body)) !!}</p>
 
                     {{-- 編集は本人だけ。削除は本人と管理者 --}}
                     @if ($isMine || $isAdmin)

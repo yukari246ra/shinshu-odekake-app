@@ -16,7 +16,7 @@
             </p>
             <a
                 href="/spots"
-                class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg bg-link text-white hover:opacity-90"
+                class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg bg-link dark:bg-blue-700 text-white hover:opacity-90"
             >
                 <flux:icon name="map-pin" class="w-4 h-4" />
                 スポット一覧を見る

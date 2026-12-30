@@ -14,7 +14,7 @@
         <a
             href="{{ route('mypage.favorites') }}"
             class="flex w-full min-h-14 items-center justify-center gap-3
-                   rounded-lg bg-link px-5 py-4 text-base font-medium text-white
+                   rounded-lg bg-link dark:bg-blue-700 px-5 py-4 text-base font-medium text-white
                    shadow-sm hover:opacity-90 transition"
         >
             <flux:icon name="heart" class="w-5 h-5" />
@@ -26,7 +26,7 @@
         <a
             href="{{ route('profile.edit') }}"
             class="flex w-full min-h-14 items-center justify-center gap-3
-                   rounded-lg bg-link px-5 py-4 text-base font-medium text-white
+                   rounded-lg bg-link dark:bg-blue-700 px-5 py-4 text-base font-medium text-white
                    shadow-sm hover:opacity-90 transition"
         >
             <flux:icon name="user" class="w-5 h-5" />
@@ -40,7 +40,7 @@
             <button
                 type="submit"
                 class="flex w-full min-h-14 items-center justify-center gap-3
-                       rounded-lg bg-link px-5 py-4 text-base font-medium text-white
+                       rounded-lg bg-link dark:bg-blue-700 px-5 py-4 text-base font-medium text-white
                        shadow-sm hover:opacity-90 transition"
             >
                 <flux:icon name="arrow-right-start-on-rectangle" class="w-5 h-5" />

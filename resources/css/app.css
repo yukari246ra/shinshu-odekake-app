@@ -24,12 +24,20 @@
     --color-background: #FFFFFF;
 }
 
-/* ▼ ダークモード（必要最低限） */
+/* ▼ ダークモード（暗い背景で読める色に切り替える） */
 @layer theme {
     .dark {
+        color-scheme: dark;
+
         --color-accent: #26AFA4;
-        --color-accent-content: #26AFA4;
+        --color-accent-content: #4FD1C5;
         --color-accent-foreground: #ffffff;
+
+        --color-link: #8AB4F8;
+        --color-favorite: #F4668A;
+
+        --color-heading: #E2ECF9;
+        --color-background: #18181B;
     }
 }
 
@@ -75,7 +83,6 @@ select:focus[data-flux-control] {
     .ui-button--subtle.text-zinc-800 {
         color: #ffffff !important;
     }
-
 }
 
 /* ▼ Flux UI のテキスト系（Shadow DOM 外） */

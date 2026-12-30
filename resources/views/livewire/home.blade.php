@@ -17,6 +17,7 @@
                     icon="magnifying-glass"
                     placeholder="スポット名・キーワードで探す"
                     class="!rounded-full"
+                    class:input="!rounded-full dark:!bg-zinc-900/90 dark:placeholder:!text-zinc-300"
                 />
             </div>
         </div>
@@ -74,7 +75,7 @@
         </div>
 
         @if ($recommended->isEmpty())
-            <p class="rounded-2xl border border-dashed border-slate-300 p-8 text-center text-slate-500">
+            <p class="rounded-2xl border border-dashed border-slate-300 p-8 text-center text-slate-500 dark:text-slate-400">
                 条件に合うスポットがありません。絞り込みを解除してみてください。
             </p>
         @else

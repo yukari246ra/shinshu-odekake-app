@@ -60,12 +60,12 @@
             <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-5">
                 <div class="flex flex-wrap gap-2">
                     @foreach (array_filter([$spot->category, $spot->area]) as $label)
-                        <span class="rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-heading shadow">
+                        <span class="rounded-full bg-white/90 dark:bg-zinc-900/90 px-3 py-1 text-xs font-medium text-heading shadow">
                             {{ $label }}
                         </span>
                     @endforeach
                     @foreach ($spot->sceneNames() as $sceneName)
-                        <span class="rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-heading shadow">
+                        <span class="rounded-full bg-white/90 dark:bg-zinc-900/90 px-3 py-1 text-xs font-medium text-heading shadow">
                             {{ $sceneName }}
                         </span>
                     @endforeach
@@ -84,7 +84,7 @@
     <div class="flex flex-wrap items-start justify-between gap-4">
         <div>
             <h1 class="text-2xl md:text-3xl font-bold text-heading">{{ $spot->name }}</h1>
-            <p class="mt-1 flex items-center gap-1 text-sm text-slate-500">
+            <p class="mt-1 flex items-center gap-1 text-sm text-slate-500 dark:text-slate-400">
                 <flux:icon name="map-pin" class="size-4" />
                 {{ $spot->address }}
             </p>
@@ -113,7 +113,7 @@
                     <flux:icon name="information-circle" class="size-5" />
                     このスポットについて
                 </h2>
-                <p class="leading-relaxed text-slate-700">{!! nl2br(e($spot->description)) !!}</p>
+                <p class="leading-relaxed text-slate-700 dark:text-slate-300">{!! nl2br(e($spot->description)) !!}</p>
             </section>
 
             <section>
@@ -158,7 +158,7 @@
                         @endif
                     </div>
                 @else
-                    <p class="text-slate-500">住所が登録されていません。</p>
+                    <p class="text-slate-500 dark:text-slate-400">住所が登録されていません。</p>
                 @endif
             </section>
 
@@ -171,28 +171,28 @@
 
                 @if (! $hasCoordinates)
                     {{-- 緯度・経度が未登録 --}}
-                    <p class="rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-500 dark:bg-zinc-800">
+                    <p class="rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-500 dark:text-slate-400 dark:bg-zinc-800">
                         このスポットは位置情報が未登録のため、天気を表示できません。
                     </p>
                 @elseif (! $weatherLoaded)
                     {{-- 読み込み中 --}}
-                    <p class="animate-pulse rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-500 dark:bg-zinc-800">
+                    <p class="animate-pulse rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-500 dark:text-slate-400 dark:bg-zinc-800">
                         天気を読み込み中…
                     </p>
                 @elseif ($weather === null || empty($weather['daily']))
                     {{-- 取得に失敗 --}}
-                    <p class="rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-500 dark:bg-zinc-800">
+                    <p class="rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-500 dark:text-slate-400 dark:bg-zinc-800">
                         天気情報を取得できませんでした。時間をおいてもう一度お試しください。
                     </p>
                 @else
                     <div class="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:bg-zinc-800">
 
                         {{-- 現在の気温 --}}
-                        <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-600">
+                        <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-600 dark:text-slate-300">
                             <span class="text-2xl" aria-hidden="true">{{ $weatherEmoji($weather['weather_code'] ?? null) }}</span>
                             <span>いまの気温</span>
                             <span class="text-xl font-bold text-heading">{{ $formatTemp($weather['temperature']) }}</span>
-                            <span class="text-xs text-slate-500">体感 {{ $formatTemp($weather['apparent_temperature']) }}・{{ $weather['weather_label'] }}</span>
+                            <span class="text-xs text-slate-500 dark:text-slate-400">体感 {{ $formatTemp($weather['apparent_temperature']) }}・{{ $weather['weather_label'] }}</span>
                         </p>
 
                         {{-- 7日分（スマホは4列で折り返し、広い画面では横に7列） --}}
@@ -203,12 +203,12 @@
                                     $isToday = $loop->first;
                                 @endphp
                                 <li class="rounded-xl p-2 text-center {{ $isToday ? 'border-2 border-accent bg-white dark:bg-zinc-800' : 'bg-slate-50 dark:bg-zinc-700' }}">
-                                    <p class="text-xs text-slate-500">{{ $isToday ? '今日' : $date->isoFormat('M/D') }}</p>
-                                    <p class="text-xs text-slate-500">({{ $date->isoFormat('ddd') }})</p>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">{{ $isToday ? '今日' : $date->isoFormat('M/D') }}</p>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">({{ $date->isoFormat('ddd') }})</p>
                                     <p class="my-1 text-2xl" aria-hidden="true" title="{{ $day['weather_label'] }}">{{ $weatherEmoji($day['weather_code'] ?? null) }}</p>
                                     <p class="sr-only">{{ $day['weather_label'] }}</p>
                                     <p class="text-sm font-bold text-heading">{{ $formatTemp($day['temperature_max']) }}</p>
-                                    <p class="text-xs text-slate-500">{{ $formatTemp($day['temperature_min']) }}</p>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">{{ $formatTemp($day['temperature_min']) }}</p>
                                     <p class="mt-1 text-xs text-link">
                                         {{ $day['precipitation_probability'] === null ? '－' : $day['precipitation_probability'] . '%' }}
                                     </p>
@@ -216,10 +216,10 @@
                             @endforeach
                         </ul>
 
-                        <p class="text-xs leading-relaxed text-slate-500">
+                        <p class="text-xs leading-relaxed text-slate-500 dark:text-slate-400">
                             各日の上段が最高気温、下段が最低気温、青い数字が降水確率（その日の最大値）です。予報モデルによる値で、現地の観測値とは異なる場合があります。
                         </p>
-                        <p class="text-xs text-slate-500">
+                        <p class="text-xs text-slate-500 dark:text-slate-400">
                             天気データ：
                             <a
                                 href="https://open-meteo.com/"
@@ -246,7 +246,7 @@
                             <div class="flex gap-3">
                                 <flux:icon :name="$info['icon']" class="mt-0.5 size-5 shrink-0 text-accent" />
                                 <div>
-                                    <dt class="text-xs text-slate-500">{{ $info['label'] }}</dt>
+                                    <dt class="text-xs text-slate-500 dark:text-slate-400">{{ $info['label'] }}</dt>
                                     <dd class="text-sm text-heading">{{ $info['value'] ?: '未登録' }}</dd>
                                 </div>
                             </div>
@@ -256,7 +256,7 @@
                         <div class="flex gap-3">
                             <flux:icon name="phone" class="mt-0.5 size-5 shrink-0 text-accent" />
                             <div>
-                                <dt class="text-xs text-slate-500">電話番号</dt>
+                                <dt class="text-xs text-slate-500 dark:text-slate-400">電話番号</dt>
                                 <dd class="text-sm text-heading">
                                     @if ($spot->phone)
                                         <a href="tel:{{ preg_replace('/[^0-9+]/', '', $spot->phone) }}" class="text-link underline">
@@ -273,7 +273,7 @@
                         <div class="flex gap-3">
                             <flux:icon name="globe-alt" class="mt-0.5 size-5 shrink-0 text-accent" />
                             <div>
-                                <dt class="text-xs text-slate-500">公式サイト</dt>
+                                <dt class="text-xs text-slate-500 dark:text-slate-400">公式サイト</dt>
                                 <dd class="text-sm">
                                     @if ($spot->website_url && Str::startsWith($spot->website_url, ['http://', 'https://']))
                                         <a

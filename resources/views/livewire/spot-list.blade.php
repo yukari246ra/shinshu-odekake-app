@@ -8,7 +8,7 @@
 
     {{-- ▼ フラッシュメッセージ --}}
     @if (session('status'))
-        <div class="p-4 bg-slate-200 text-slate-700 rounded border border-subtle flex items-center gap-2">
+        <div class="p-4 bg-slate-200 dark:bg-zinc-800 text-slate-700 dark:text-slate-300 rounded border border-subtle flex items-center gap-2">
             <flux:icon name="information-circle" class="w-5 h-5" />
             {{ session('status') }}
         </div>
