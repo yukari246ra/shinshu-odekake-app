@@ -46,7 +46,9 @@
 | --- | --- |
 | バックエンド | Laravel 12.39 |
 | フロントエンド | Livewire 3.6 / Flux UI / Tailwind CSS v4 |
-| データベース | PostgreSQL 17 |
+| データベース | PostgreSQL 17（公開環境は Neon） |
+| 公開環境 | Fly.io（シンガポール） |
+| 写真の保存（公開環境） | Fly Volume（停止や再デプロイをしても写真が残る） |
 | 開発環境 | Laravel Sail（Docker）/ WSL Ubuntu / Cursor |
 | テスト | Pest |
 | CI | GitHub Actions（テストと lint） |
@@ -109,7 +111,62 @@ Pest でテストを書いています（39 passed / 8 skipped）。skipped は�
 | favorites | お気に入り（`user_id`、`spot_id`）。同じ組み合わせは重複しない |
 | reviews | 口コミ（`user_id`、`spot_id`、`rating`、`body`）。同じ組み合わせは重複しない |
 
-`users` と `spots` を削除すると、紐づく `favorites` と `reviews` も、あわせて削除されます。
+`users` を削除すると紐づく `favorites` と `reviews` が、`spots` を削除すると紐づく `favorites`・`reviews`・`scene_spot` が、あわせて削除されます。
+
+### ER図
+
+```mermaid
+erDiagram
+    users ||--o{ favorites : "お気に入り登録"
+    spots ||--o{ favorites : "登録される"
+    users ||--o{ reviews : "投稿"
+    spots ||--o{ reviews : "投稿される"
+    spots ||--o{ scene_spot : "利用シーン"
+
+    users {
+        bigint id PK
+        string name
+        string email UK
+        string password
+        string role "user または admin"
+    }
+    spots {
+        bigint id PK
+        string name
+        string category
+        string area
+        text description
+        string address
+        string image_path "写真1"
+        string image_path_2 "写真2"
+        decimal latitude
+        decimal longitude
+        string business_hours
+        string closed_days
+        string phone
+        string parking
+        string website_url
+    }
+    favorites {
+        bigint id PK
+        bigint user_id FK "spot_idとの組で一意"
+        bigint spot_id FK
+    }
+    reviews {
+        bigint id PK
+        bigint user_id FK "spot_idとの組で一意"
+        bigint spot_id FK
+        tinyint rating "1〜5"
+        text body
+    }
+    scene_spot {
+        bigint id PK
+        bigint spot_id FK
+        string scene "spot_idとの組で一意"
+    }
+```
+
+※ 主なテーブルとカラムのみを掲載しています。
 
 ## セットアップ
 
